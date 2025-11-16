@@ -1,0 +1,37 @@
+{% extends "layouts/base.twig" %}
+
+{% block title %}Logowanie - EduSzkoła{% endblock %}
+
+{% block content %}
+<h1>Logowanie</h1>
+
+{% if error is defined %}
+    <div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/login">
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Hasło:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input type="checkbox" name="remember"> Zapamiętaj mnie
+        </label>
+    </div>
+
+    <button type="submit">Zaloguj się</button>
+</form>
+
+<div class="links">
+    <a href="/register">Zarejestruj się</a> |
+    <a href="/password/reset">Resetuj hasło</a>
+</div>
+{% endblock %}
+

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odnośnik dostępowy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .email-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 3px solid #10B981;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #10B981;
+            margin: 0;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .access-info {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #10B981;
+        }
+        .access-info h2 {
+            color: #10B981;
+            margin-top: 0;
+        }
+        .detail-row {
+            margin: 10px 0;
+            padding: 8px 0;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .detail-value {
+            color: #333;
+            word-break: break-all;
+        }
+        .link-button {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .link-button:hover {
+            background: #059669;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 14px;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .warning {
+            background: #FEF3C7;
+            border: 1px solid #FCD34D;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            color: #92400E;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>Odnośnik dostępowy</h1>
+        </div>
+
+        <div class="content">
+            <p class="greeting">Witaj {{ first_name }} {{ last_name }},</p>
+            
+            <p>Otrzymujesz dostęp do:</p>
+
+            <div class="access-info">
+                <h2>{{ access_to }}</h2>
+                <div class="detail-row">
+                    <span class="detail-label">Odnośnik dostępowy:</span>
+                    <div class="detail-value">
+                        <a href="{{ link }}" style="color: #10B981; word-break: break-all;">{{ link }}</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{{ link }}" class="link-button">Przejdź do panelu</a>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Ważne:</strong> Ten odnośnik jest ważny przez ograniczony czas. 
+                Nie udostępniaj go osobom trzecim.
+            </div>
+
+            <p>Jeśli nie prosiłeś o ten dostęp, zignoruj tę wiadomość.</p>
+        </div>
+
+        <div class="footer">
+            <p>Z poważaniem,<br>Zespół Portalu Ucznia</p>
+            <p style="font-size: 12px; color: #999; margin-top: 10px;">
+                To jest automatyczna wiadomość. Prosimy nie odpowiadać na ten email.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

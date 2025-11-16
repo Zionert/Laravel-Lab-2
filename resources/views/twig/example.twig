@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title|default('Przykładowy szablon Twig') }}</title>
+</head>
+<body>
+    <h1>{{ heading|default('Witaj w Twig!') }}</h1>
+    <p>To jest przykład szablonu Twig w Laravel.</p>
+    
+    {% if items is defined %}
+        <ul>
+            {% for item in items %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <p>Data: {{ "now"|date("Y-m-d H:i:s") }}</p>
+</body>
+</html>
+

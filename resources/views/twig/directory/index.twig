@@ -1,0 +1,202 @@
+{% extends "layouts/base.twig" %}
+
+{% block title %}Zawartość katalogu - EduSzkoła{% endblock %}
+
+{% block styles %}
+<style>
+    .directory-header {
+        background: #4F46E5;
+        color: white;
+        padding: 20px;
+        border-radius: 8px 8px 0 0;
+        margin: -2rem -2rem 2rem -2rem;
+    }
+    .directory-header h1 {
+        margin: 0 0 10px 0;
+    }
+    .path-info {
+        font-family: monospace;
+        background: rgba(255,255,255,0.2);
+        padding: 8px 12px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    .stat-card {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        border-left: 4px solid #4F46E5;
+    }
+    .stat-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 5px;
+    }
+    .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4F46E5;
+    }
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    .items-table th {
+        background: #f8f9fa;
+        padding: 12px;
+        text-align: left;
+        border-bottom: 2px solid #dee2e6;
+        font-weight: 600;
+        color: #495057;
+    }
+    .items-table td {
+        padding: 12px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .items-table tr:hover {
+        background: #f8f9fa;
+    }
+    .type-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .type-directory {
+        background: #DBEAFE;
+        color: #1E40AF;
+    }
+    .type-file {
+        background: #D1FAE5;
+        color: #065F46;
+    }
+    .permissions {
+        display: flex;
+        gap: 10px;
+    }
+    .permission-badge {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+    }
+    .permission-yes {
+        background: #10B981;
+        color: white;
+    }
+    .permission-no {
+        background: #EF4444;
+        color: white;
+    }
+    .file-name {
+        font-family: monospace;
+        font-weight: 500;
+    }
+    .mime-type {
+        font-size: 12px;
+        color: #6B7280;
+        font-style: italic;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="directory-header">
+    <h1>Zawartość katalogu</h1>
+    <div class="path-info">{{ path }}</div>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-label">Katalogi</div>
+        <div class="stat-value">{{ directories_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Pliki</div>
+        <div class="stat-value">{{ files_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Całkowity rozmiar</div>
+        <div class="stat-value">{{ total_size_formatted }}</div>
+    </div>
+</div>
+
+{% if items|length > 0 %}
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Typ</th>
+                <th>Rozmiar</th>
+                <th>Uprawnienia</th>
+                <th>MIME Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    <span class="file-name">{{ item.name }}</span>
+                </td>
+                <td>
+                    {% if item.is_directory %}
+                        <span class="type-badge type-directory">📁 Katalog</span>
+                    {% else %}
+                        <span class="type-badge type-file">📄 Plik</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.is_file %}
+                        {% set size_kb = (item.size / 1024)|round(2) %}
+                        {% if size_kb < 1024 %}
+                            {{ size_kb }} KB
+                        {% else %}
+                            {{ (size_kb / 1024)|round(2) }} MB
+                        {% endif %}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="permissions">
+                        <span class="permission-badge {{ item.permissions.read ? 'permission-yes' : 'permission-no' }}" title="Odczyt">
+                            {{ item.permissions.read ? 'R' : '-' }}
+                        </span>
+                        <span class="permission-badge {{ item.permissions.write ? 'permission-yes' : 'permission-no' }}" title="Zapis">
+                            {{ item.permissions.write ? 'W' : '-' }}
+                        </span>
+                        <span class="permission-badge {{ item.permissions.execute ? 'permission-yes' : 'permission-no' }}" title="Wykonanie">
+                            {{ item.permissions.execute ? 'X' : '-' }}
+                        </span>
+                    </div>
+                </td>
+                <td>
+                    <span class="mime-type">{{ item.mime_type }}</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="text-align: center; padding: 40px; color: #6B7280;">
+        Katalog jest pusty.
+    </p>
+{% endif %}
+
+<div style="margin-top: 30px;">
+    <a href="/" class="btn">Powrót do strony głównej</a>
+</div>
+{% endblock %}
+

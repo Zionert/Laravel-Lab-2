@@ -1,0 +1,299 @@
+{% extends "layouts/base.twig" %}
+
+{% block title %}Edytor - Dodawanie pliku podstrony{% endblock %}
+
+{% block styles %}
+<style>
+    .editor-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    .editor-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .editor-header h1 {
+        margin: 0 0 10px 0;
+        color: #2d3748;
+        font-size: 2rem;
+    }
+    .editor-header p {
+        color: #718096;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+    .editor-form {
+        background: white;
+        padding: 30px;
+        border: 1px solid #e2e8f0;
+    }
+    .form-group {
+        margin-bottom: 25px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1rem;
+    }
+    .form-group textarea {
+        width: 100%;
+        min-height: 400px;
+        padding: 15px;
+        border: 1px solid #cbd5e0;
+        border-radius: 0;
+        font-size: 14px;
+        font-family: 'Courier New', monospace;
+        line-height: 1.6;
+    }
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #2d3748;
+        box-shadow: 0 0 0 3px rgba(45, 55, 72, 0.1);
+    }
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+    .btn {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 12px 30px;
+        border: 1px solid #4a5568;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn:hover {
+        background: #1a202c;
+        color: #ffffff;
+    }
+    .btn-primary {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    .btn-primary:hover {
+        background: #1a202c;
+        color: #ffffff;
+    }
+    .alert {
+        padding: 15px 20px;
+        border-radius: 0;
+        margin-bottom: 20px;
+        border: 1px solid;
+        border-left: 3px solid;
+    }
+    .alert-success {
+        background: #f0f9f4;
+        color: #1a202c;
+        border-color: #48bb78;
+        border-left-color: #48bb78;
+    }
+    .alert-error {
+        background: #fff5f5;
+        color: #1a202c;
+        border-color: #f56565;
+        border-left-color: #f56565;
+    }
+    .ckeditor-info {
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        padding: 15px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #718096;
+    }
+    .ckeditor-info strong {
+        color: #2d3748;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+    <div class="editor-header">
+        <h1>Edytor - Dodawanie pliku podstrony</h1>
+        <p>Użyj edytora poniżej, aby utworzyć i edytować zawartość dokumentu podstrony.</p>
+    </div>
+
+    {% if success is defined %}
+        <div class="alert alert-success">
+            {{ success }}
+        </div>
+    {% endif %}
+
+    {% if error is defined %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="ckeditor-info">
+        <strong>Instrukcja:</strong> Wpisz lub edytuj zawartość w edytorze poniżej, a następnie kliknij "Zapisz zmiany", aby zapisać i pobrać plik.
+    </div>
+
+    <div class="editor-form">
+        <form method="POST" action="/editor/save" id="editorForm">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="editor">Zawartość dokumentu:</label>
+                <textarea id="editor" name="content" placeholder="Wpisz tutaj zawartość dokumentu..."></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- CKEditor CDN -->
+<script src="https://cdn.ckeditor.com/4.24.0-lts/standard-all/ckeditor.js"></script>
+<script>
+    // Initialize CKEditor when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if CKEditor is available
+        if (typeof CKEDITOR !== 'undefined') {
+            // Replace the textarea with CKEditor
+            CKEDITOR.replace('editor', {
+                height: 400,
+                toolbar: [
+                    { name: 'document', items: ['Source', '-', 'Save', 'NewPage', 'Preview', 'Print', '-', 'Templates'] },
+                    { name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+                    { name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll', '-', 'Scayt'] },
+                    { name: 'forms', items: ['Form', 'Checkbox', 'Radio', 'TextField', 'Textarea', 'Select', 'Button', 'ImageButton', 'HiddenField'] },
+                    '/',
+                    { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+                    { name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', 'CreateDiv', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock', '-', 'BidiLtr', 'BidiRtl'] },
+                    { name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+                    { name: 'insert', items: ['Image', 'Flash', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak', 'Iframe'] },
+                    '/',
+                    { name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+                    { name: 'colors', items: ['TextColor', 'BGColor'] },
+                    { name: 'tools', items: ['Maximize', 'ShowBlocks'] },
+                    { name: 'about', items: ['About'] }
+                ]
+            });
+
+            // Handle form submission with AJAX to prevent redirect
+            document.getElementById('editorForm').addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent default form submission
+                
+                // Update the textarea with CKEditor content
+                for (var instance in CKEDITOR.instances) {
+                    CKEDITOR.instances[instance].updateElement();
+                }
+                
+                // Show loading state
+                var submitButton = this.querySelector('button[type="submit"]');
+                var originalText = submitButton ? submitButton.textContent : '';
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Zapisywanie...';
+                }
+                
+                // Get form data
+                var formData = new FormData(this);
+                
+                // Submit via AJAX
+                fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Get filename from Content-Disposition header or use default
+                        var filename = 'document_' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5) + '.html';
+                        var disposition = response.headers.get('Content-Disposition');
+                        if (disposition && disposition.indexOf('filename=') !== -1) {
+                            var filenameMatch = disposition.match(/filename="?([^"]+)"?/);
+                            if (filenameMatch) {
+                                filename = filenameMatch[1];
+                            }
+                        }
+                        
+                        // Convert response to blob and trigger download
+                        return response.blob().then(blob => {
+                            var url = window.URL.createObjectURL(blob);
+                            var a = document.createElement('a');
+                            a.href = url;
+                            a.download = filename;
+                            document.body.appendChild(a);
+                            a.click();
+                            window.URL.revokeObjectURL(url);
+                            document.body.removeChild(a);
+                            
+                            // Show success message
+                            showMessage('Dokument został zapisany i pobrany pomyślnie!', 'success');
+                            
+                            // Reset button
+                            if (submitButton) {
+                                submitButton.disabled = false;
+                                submitButton.textContent = originalText;
+                            }
+                        });
+                    } else {
+                        throw new Error('Błąd podczas zapisywania dokumentu');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showMessage('Wystąpił błąd podczas zapisywania dokumentu: ' + error.message, 'error');
+                    
+                    // Reset button
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                    }
+                });
+            });
+            
+            // Helper function to show messages
+            function showMessage(message, type) {
+                // Remove existing alerts
+                var existingAlert = document.querySelector('.editor-container .alert');
+                if (existingAlert) {
+                    existingAlert.remove();
+                }
+                
+                // Create new alert
+                var alert = document.createElement('div');
+                alert.className = 'alert alert-' + (type === 'success' ? 'success' : 'error');
+                alert.textContent = message;
+                
+                // Insert after the header
+                var container = document.querySelector('.editor-container');
+                var header = document.querySelector('.editor-header');
+                if (container && header) {
+                    container.insertBefore(alert, header.nextSibling);
+                    
+                    // Auto-remove after 5 seconds
+                    setTimeout(function() {
+                        if (alert.parentNode) {
+                            alert.remove();
+                        }
+                    }, 5000);
+                }
+            }
+        } else {
+            console.error('CKEditor library not loaded');
+            alert('Błąd: Biblioteka CKEditor nie została załadowana. Sprawdź połączenie z internetem.');
+        }
+    });
+</script>
+{% endblock %}
+

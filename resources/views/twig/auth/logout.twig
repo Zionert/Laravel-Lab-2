@@ -1,0 +1,20 @@
+{% extends "layouts/base.twig" %}
+
+{% block title %}Wylogowanie - EduSzkoła{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+    <h1>Wylogowano pomyślnie</h1>
+    <p style="font-size: 1.2rem; margin: 1rem 0;">
+        Do widzenia, <strong>{{ username }}</strong>!
+    </p>
+    <p style="margin: 1rem 0;">
+        Zostałeś pomyślnie wylogowany z systemu.
+    </p>
+    <div style="margin-top: 2rem;">
+        <a href="/" class="btn">Powrót do strony głównej</a>
+        <a href="/login" class="btn" style="background: #6B7280; margin-left: 10px;">Zaloguj się ponownie</a>
+    </div>
+</div>
+{% endblock %}
+
